@@ -1,6 +1,6 @@
 ## Background
 
-OpenAdapt is the open source AI-first Process Automation library. We have created, tested, and documented a number of reusable software components that we believe can serve as building blocks for AI-First Process Automation. We provide back to the community at no cost (MIT license). 
+OpenAdapt is the open source AI-first Process Automation library. We have created, tested, and documented a number of reusable software components that we believe can serve as building blocks for AI-First Process Automation. We provide this back to the community at no cost (MIT license). 
 
 We are seeking feedback on our proposed process automation architecture (below).
 
@@ -9,7 +9,7 @@ We are seeking feedback on our proposed process automation architecture (below).
 1. Client is installed on user's desktop computer (Windows or Mac)
 2. User triggers "start recording" via Tray Icon to start recording time-aligned user Action events (mouse/keyboard), associated Screenshots, and active Window State (retrieved from operating system accessibility API)
 3. User triggers "stop recording" via Tray Icon to stop recording
-4. Operating-system level events (e.g. 100 mouse movements sampled at 100 Hz) are merged/reduced into parent events (e.g. a single mouse position)
+4. Operating-system level events (e.g. 100 mouse movements sampled at 100 Hz) are merged/reduced into Process-level events (e.g. a single mouse position)
 5. Personal Health Information (PHI) / Personal Identifiable Information (PII) is scrubbed from all recorded data
 6. Screenshots are segmented via Segment Anything (https://arxiv.org/abs/2304.02643) and Marks are overlaid on objects for Set-of-Mark prompting (https://arxiv.org/abs/2310.11441).
 7. Large Language Models (LLMs) / Large Multimodal Models (LMMs) are repeatedly prompted to summarize the Recording into a Process Description (i.e. high level python code) using Chain of Code prompting (https://arxiv.org/abs/2312.04474), in which function calls represent Process Steps (e.g. "scroll_in_options_tab_until_save_button()", “click_save_button()”)
@@ -18,6 +18,7 @@ We are seeking feedback on our proposed process automation architecture (below).
 10. LLMs/LMMs are prompted to determine whether the current Process Step in the Process Description was successfully completed
 11. If successfully completed, advance to the next Process Step and continue from step 8. Otherwise, start a Recording, and alert the user that assistance is required.
 12. If assistance is required, the user is asked to take corrective action, then to stop the recording and/or resume replay via the Tray Icon.
+13. Recordings and other data are optionally transferrable peer-to-perr in a decentralized and safe open source protocol (magic wormhole).
 
 ### Event Merging
 
