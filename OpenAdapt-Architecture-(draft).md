@@ -1,7 +1,13 @@
+## Background
+
+OpenAdapt is the open source AI-first Process Automation library. We have a number of tested and documented software components, which we provide back to the community (MIT license.). 
+
+We are seeking feedback on our proposed process automation architecture (below).
+
 ## Overview
 
 1. Client is installed on user's desktop computer (Windows or Mac)
-2. User triggers "start recording" via Tray Icon to start recording user Action events (mouse/keyboard), associated Screenshots, and active Window State (retrieved from operating system accessibility API)
+2. User triggers "start recording" via Tray Icon to start recording time-aligned user Action events (mouse/keyboard), associated Screenshots, and active Window State (retrieved from operating system accessibility API)
 3. User triggers "stop recording" via Tray Icon to stop recording
 4. Operating-system level events (e.g. 100 mouse movements sampled at 100 Hz) are merged/reduced into parent events (e.g. a single mouse position)
 5. Personal Health Information (PHI) / Personal Identifiable Information (PII) is scrubbed from all recorded data
