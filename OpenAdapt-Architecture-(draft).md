@@ -29,10 +29,10 @@ These functions condense similar events, creating a cleaner and more efficient d
 PHI/PII Scrubbing uses tools like AWS Comprehend, Presidio, and Private AI for data anonymization. Local models provide assessments of the more advanced capabilities of hosted models. Comprehensive and user-friendly visualizations are provided.
 
 ### Segment Anything
-Segment Anything hosted on an EC2 server offers easy infrastructure deployment and teardown via `openadapt` CLI and SDK.
+Segment Anything hosted on an EC2 server offers easy infrastructure deployment and teardown via `openadapt` CLI and SDK. Used to enable Set-of-Mark propmting. Offline alternatives (e.g. LLaVA) available for development and testing.
 
 ### Process Description via Set-of-Mark + Chain of Code Prompting
-Combining Set-of-Mark and Chain-of-Code prompting, a process description is extracted:
+A repeatable and versioned Process Description is extracted by Combining Set-of-Mark and Chain-of-Code prompting, 
 
 1. **Set-of-Mark Analysis**: Marks key objects in screenshots.
 2. **Chain of Code Prompting**: Generates high-level Python code, with function calls as process steps (e.g., "scroll_in_options_tab_until_save_button()", “click_save_button()”).
