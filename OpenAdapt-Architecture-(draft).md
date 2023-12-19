@@ -10,3 +10,5 @@
 10. LLMs/LMMs are prompted to determine whether the current Process Step in the Process Description was successfully completed
 11. If successfully completed, advance to the next Process Step and continue from step 8. Otherwise, start a Recording, and alert the user that assistance is required.
 12. If assistance is required, the user is asked to take corrective action, then to stop the recording and/or resume replay via the Tray Icon.
+
+Comments: https://github.com/OpenAdaptAI/OpenAdapt/discussions/552
