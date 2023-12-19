@@ -1,6 +1,6 @@
 ## Background
 
-OpenAdapt is the open source AI-first Process Automation library. We have a number of tested and documented software components, which we provide back to the community (MIT license.). 
+OpenAdapt is the open source AI-first Process Automation library. We have created, tested, and documented a number of reusable software components that we believe can serve as building blocks for AI-First Process Automation. We provide back to the community at no cost (MIT license). 
 
 We are seeking feedback on our proposed process automation architecture (below).
 
