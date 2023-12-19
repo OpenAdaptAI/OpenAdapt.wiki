@@ -1,5 +1,3 @@
-# OpenAdapt Architecture
-
 ## Overview
 
 1. Client is installed on user's desktop computer (Windows or Mac)
