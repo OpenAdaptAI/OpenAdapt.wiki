@@ -1,3 +1,7 @@
+# OpenAdapt Architecture
+
+## Overview
+
 1. Client is installed on user's desktop computer (Windows or Mac)
 2. User triggers "start recording" via Tray Icon to start recording user Action events (mouse/keyboard), associated Screenshots, and active Window State (retrieved from operating system accessibility API)
 3. User triggers "stop recording" via Tray Icon to stop recording
@@ -11,4 +15,6 @@
 11. If successfully completed, advance to the next Process Step and continue from step 8. Otherwise, start a Recording, and alert the user that assistance is required.
 12. If assistance is required, the user is asked to take corrective action, then to stop the recording and/or resume replay via the Tray Icon.
 
-Comments: https://github.com/OpenAdaptAI/OpenAdapt/discussions/552
+## Request for Comments
+
+Please submit comments/questions at https://github.com/OpenAdaptAI/OpenAdapt/discussions/552 🙏 
