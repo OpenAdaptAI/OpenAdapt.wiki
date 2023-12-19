@@ -13,6 +13,48 @@
 11. If successfully completed, advance to the next Process Step and continue from step 8. Otherwise, start a Recording, and alert the user that assistance is required.
 12. If assistance is required, the user is asked to take corrective action, then to stop the recording and/or resume replay via the Tray Icon.
 
+### Event Merging
+
+Event Merging optimizes user interaction data by applying a series of functions:
+
+- **merge_consecutive_keyboard_events**
+- **merge_consecutive_mouse_move_events**
+- **merge_consecutive_mouse_scroll_events**
+- **remove_redundant_mouse_move_events**
+- **merge_consecutive_mouse_click_events**
+
+These functions condense similar events, creating a cleaner and more efficient dataset.
+
+### PHI/PII Scrubbing
+PHI/PII Scrubbing uses tools like AWS Comprehend, Presidio, and Private AI for data anonymization. Local models provide assessments of the more advanced capabilities of hosted models. Comprehensive and user-friendly visualizations are provided.
+
+### Segment Anything
+Segment Anything hosted on an EC2 server offers easy infrastructure deployment and teardown via `openadapt` CLI and SDK.
+
+### Process Description via Set-of-Mark + Chain of Code Prompting
+Combining Set-of-Mark and Chain-of-Code prompting, a process description is extracted:
+
+1. **Set-of-Mark Analysis**: Marks key objects in screenshots.
+2. **Chain of Code Prompting**: Generates high-level Python code, with function calls as process steps (e.g., "scroll_in_options_tab_until_save_button()", “click_save_button()”).
+
+### Process Step Completion Criteria
+A Process Step is complete when a path from Start Step to End Step in the Process Graph is traversed. Nodes represent Process Steps, edges represent Completion Criteria. Completion Criteria are determined through Set-of-Mark + Chain-of-Code prompting.
+
+#### Example Prompt Chain for Determining Process Step Completion Criteria
+
+1. **Set-of-Mark Analysis Prompt**: 
+   - "Identify and mark key elements in the current screenshot that indicate the completion of the current Process Step."
+
+2. **Chain-of-Code Analysis Prompt**:
+   - "Given the marks on the screenshot, generate Python code to verify if the specific conditions for the Process Step completion are met."
+   - Example: If the Process Step is 'click_save_button', the code might check for a confirmation message or a change in the button state.
+
+3. **Completion Criteria Validation Prompt**:
+   - "Based on the Python code, determine if the current Process Step has been successfully completed and describe the outcome."
+   - This step involves executing the generated code and interpreting its results to confirm if the Process Step criteria have been satisfied.
+   - Alternatively, prompt a Large Multimodal Model with the current application state (e.g. latest screenshot, active window states, open files/sockets) to determine whether the Completion Criteria have been satisfied.
+
+
 ## Request for Comments
 
 Please submit comments/questions at https://github.com/OpenAdaptAI/OpenAdapt/discussions/552 🙏 
