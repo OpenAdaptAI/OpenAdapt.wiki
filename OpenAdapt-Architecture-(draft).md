@@ -6,6 +6,8 @@ We are seeking feedback on our proposed process automation architecture (below).
 
 ## Overview
 
+![image](https://github.com/OpenAdaptAI/OpenAdapt/assets/774615/dacabb7b-ffb0-4ae8-b81c-e09710fbdb1f)
+
 1. Client is installed on user's desktop computer (Windows or Mac)
 2. User triggers "start recording" via Tray Icon to start recording time-aligned user Action events (mouse/keyboard), associated Screenshots, and active Window State (retrieved from operating system accessibility API)
 3. User triggers "stop recording" via Tray Icon to stop recording
