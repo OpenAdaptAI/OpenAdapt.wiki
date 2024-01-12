@@ -25,6 +25,8 @@ Image generated via https://colab.research.google.com/drive/1iH2QlFE06-_vDzDO0Z8
 12. If assistance is required, the user is asked to take corrective action, then to stop the recording and/or resume replay via the Tray Icon.
 13. Recordings and other data are optionally transferrable peer-to-peer via a decentralized and safe open source protocol (magic wormhole).
 
+## Components
+
 ### Event Merging
 
 Event Merging optimizes user interaction data by applying a series of functions:
@@ -35,13 +37,13 @@ Event Merging optimizes user interaction data by applying a series of functions:
 - **remove_redundant_mouse_move_events**
 - **merge_consecutive_mouse_click_events**
 
-These functions condense similar events, creating a cleaner and more efficient dataset.
+These functions condense many events at the operating system level ("primitive" events) into process-level events ("composite" events), creating a dataset that is more economical and easier to reason about for both humans and models.
 
 ### PHI/PII Scrubbing
 PHI/PII Scrubbing uses tools like AWS Comprehend, Presidio, and Private AI for data anonymization. Local models provide assessments of the more advanced capabilities of hosted models. Comprehensive and user-friendly visualizations are provided.
 
 ### Segment Anything
-Segment Anything hosted on an EC2 server offers easy infrastructure deployment and teardown via `openadapt` CLI and SDK. Used to enable Set-of-Mark propmting. Offline alternatives (e.g. LLaVA) available for development and testing.
+Segment Anything hosted on an EC2 server offers easy infrastructure deployment and teardown via `openadapt` CLI and SDK. Used to enable Set-of-Mark prompting. Offline alternatives (e.g. LLaVA) available for development and testing.
 
 ### Process Description via Set-of-Mark + Chain of Code Prompting
 A repeatable and versioned Process Description is extracted by Combining Set-of-Mark and Chain-of-Code prompting, 
